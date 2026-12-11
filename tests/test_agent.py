@@ -98,8 +98,9 @@ def test_agent_config(monkeypatch):
     assert set(agent.tools) == {"search_arxiv", "search_wikipedia", "save_notes", "final_answer"}
 
 
-def test_space_agent_cannot_save(monkeypatch):
-    monkeypatch.setenv("SPACE_ID", "user/space")
+@pytest.mark.parametrize("variable", ["RENDER", "SPACE_ID"])
+def test_hosted_agent_cannot_save(monkeypatch, variable):
+    monkeypatch.setenv(variable, "true")
     agent = build_ui(ScriptedModel()).agent
     assert "save_notes" not in agent.tools
     assert "save_notes" not in agent.system_prompt
