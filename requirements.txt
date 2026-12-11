@@ -1,0 +1,5 @@
+smolagents[toolkit,gradio,openai]>=1.26,<2
+requests
+python-dotenv
+pytest
+ruff
